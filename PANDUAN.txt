@@ -1,0 +1,22 @@
+SIDAK 2026 - PANDUAN PASANG DI HP
+=================================
+Aplikasi ini berupa PWA: dipasang dari browser, tampil layar penuh seperti aplikasi biasa,
+dan tetap jalan tanpa internet setelah dibuka sekali.
+
+CARA 1 - Hosting gratis (disarankan)
+1. Ekstrak ZIP ini.
+2. Unggah seluruh isinya ke hosting statis, misalnya Netlify Drop (app.netlify.com/drop),
+   GitHub Pages, atau Cloudflare Pages. Hasilnya berupa alamat https://...
+3. Buka alamat itu di HP.
+   - Android (Chrome): menu titik tiga > "Instal aplikasi" / "Tambahkan ke layar utama".
+   - iPhone (Safari): tombol Bagikan > "Tambah ke Layar Utama".
+
+CARA 2 - Server lokal di jaringan WiFi yang sama
+1. Di laptop, buka terminal di folder hasil ekstrak, jalankan:  python -m http.server 8080
+2. Di HP buka http://IP-LAPTOP:8080 (contoh http://192.168.1.10:8080).
+   Catatan: tombol "Instal" penuh hanya muncul di https; lewat http biasa
+   aplikasi tetap bisa dibuka dan ditambahkan sebagai pintasan.
+
+Isi: index.html, manifest.json, sw.js, icons/
+Data inspeksi disimpan di peramban HP. Pakai Riwayat > Salin CSV untuk cadangan.
+Menghapus data situs/cache peramban akan menghapus data inspeksi juga.

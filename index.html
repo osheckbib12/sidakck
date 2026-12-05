@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f2a30">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>SIDAK 2026 – Aplikasi Inspeksi</title>
+<style>
+:root{--bg:#f3f3ef;--sf:#fff;--tx:#1d262b;--mu:#66727a;--ln:#d9dcd6;--hd:#1f2a30;--hdtx:#f3f3ef;--am:#f2b01e;--ok:#2e7d4f;--okbg:#e0f1e6;--ng:#c0392b;--ngbg:#f8dedb;--na:#e7e8e3;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161c20;--sf:#1f272c;--tx:#e8eae6;--mu:#93a0a8;--ln:#35414a;--hd:#0f1417;--ok:#5cc189;--okbg:#1d3a2a;--ng:#ee7b6e;--ngbg:#43231f;--na:#2a343b}}
+:root[data-theme="dark"]{--bg:#161c20;--sf:#1f272c;--tx:#e8eae6;--mu:#93a0a8;--ln:#35414a;--hd:#0f1417;--ok:#5cc189;--okbg:#1d3a2a;--ng:#ee7b6e;--ngbg:#43231f;--na:#2a343b}
+html,body{height:auto}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.45 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--hd);color:var(--hdtx);padding:14px 16px 0;border-bottom:4px solid var(--am)}
+header h1{margin:0;font:700 24px/1.1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.02em}
+header p{margin:2px 0 10px;color:#aab4ba;font-size:13px}
+nav{display:flex;gap:2px;overflow-x:auto}
+nav button{flex:none;background:none;border:0;color:#aab4ba;font:600 14px Barlow,sans-serif;padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-4px}
+nav button.on{color:#fff;border-color:var(--am)}
+main{max-width:860px;margin:0 auto;padding:16px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:14px;margin-bottom:14px}
+h2{font:700 20px/1.2 "Barlow Condensed",Barlow,sans-serif;margin:0 0 10px}
+h3{font:600 14px/1.3 Barlow,sans-serif;margin:16px 0 6px;color:var(--mu);border-bottom:1px solid var(--ln);padding-bottom:4px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.seg button,.btn{font:600 14px Barlow,sans-serif;border:1px solid var(--ln);background:var(--sf);color:var(--tx);padding:8px 12px;border-radius:5px;cursor:pointer}
+.seg button.on{background:var(--hd);color:var(--hdtx);border-color:var(--hd)}
+.btn.pri{background:var(--am);border-color:var(--am);color:#1d262b}
+.btn.dng{color:var(--ng)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+label{display:block;font-size:12.5px;color:var(--mu);font-weight:500}
+input,select,textarea{width:100%;margin-top:3px;font:400 15px Barlow,sans-serif;color:var(--tx);background:var(--bg);border:1px solid var(--ln);border-radius:5px;padding:8px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--am);outline-offset:1px}
+.item{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--ln)}
+.item:last-child{border:0}
+.item span{flex:1;font-size:14px}
+.tri{display:flex;gap:4px;flex:none}
+.tri button{font:600 12.5px Barlow,sans-serif;border:1px solid var(--ln);background:var(--na);color:var(--mu);padding:7px 10px;border-radius:4px;cursor:pointer;min-width:44px}
+.tri button.ok.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.tri button.ng.on{background:var(--ng);border-color:var(--ng);color:#fff}
+.tri button.na.on{background:var(--mu);border-color:var(--mu);color:#fff}
+.sum{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.pill{background:var(--na);color:var(--mu);padding:2px 9px;border-radius:99px;font-size:12.5px;font-weight:600}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.ng{background:var(--ngbg);color:var(--ng)}
+.rec{padding:10px 0;border-bottom:1px solid var(--ln)}
+.rec:last-child{border:0}
+.rec b{font-weight:600}
+.mu{color:var(--mu);font-size:13px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mu);background:var(--bg);white-space:nowrap}
+td.n,th.n{text-align:right}
+tr.today td{background:color-mix(in srgb,var(--am) 22%,transparent)}
+.bar{height:10px;background:var(--na);border-radius:3px;overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:var(--ng)}
+.wk{display:grid;grid-template-columns:52px 1fr 90px;gap:8px;align-items:center;padding:4px 0;font-size:13.5px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--hd);color:#fff;padding:10px 16px;border-radius:6px;font-weight:600;z-index:9}
+.hide{display:none}
+textarea{min-height:70px;resize:vertical}
+@media (prefers-reduced-motion:no-preference){.toast{animation:up .2s}@keyframes up{from{opacity:0;transform:translate(-50%,8px)}}}
+</style>
+</head>
+<body>
+<header>
+ <h1>SIDAK 2026</h1>
+ <p>Inspeksi kepengawasan &amp; kepatuhan lapangan <span id="st" class="pill"></span></p>
+ <nav id="nav"></nav>
+</header>
+<main id="main"></main>
+<script>
+const FORMS={
+ pengawas:{nama:"Sidak Kepengawasan (OPS)",jenis:["SPI"],
+  fields:[["perusahaan",0]],
+  extra:[["jenis_kerja","Jenis pekerjaan"],["kode_spi","Kode SPI"]],
+  groups:[
+  ["OPK",["APD lengkap dan layak","Dilengkapi alat bantu (radio, senter, alat ukur)","Pengawas pada posisi yang aman","Membuat inspeksi di iSafe","Kesesuaian inspeksi dengan aktual","SWA / bahaya telah ditindaklanjuti","Pemahaman CCC khususnya area kerja","Pemahaman Golden Rules khususnya area kerja"]],
+  ["OPP",["Standar persimpangan jalan (median, rambu, blindspot)","Standar area front (2x turning unit terbesar)","Standar area disposal (lebar, limiter)","Jarak antri unit di front/disposal (1x panjang unit + 11 m)","Standar jalan (lebar, tanggul, sodetan, crossfall)","Kelengkapan area kerja (pondok, parkir, rambu, TL, pita acuan, A2B support)","Penerangan area kerja (20 lux)"]],
+  ["Pekerjaan kritis",["IKK dan ceklis pekerjaan"]]]},
+ lototo:{nama:"Sidak Kepatuhan (Pengawas & LOTOTO)",jenis:["Isolasi & LOTO"],
+  fields:[["perusahaan",1]],extra:[["jenis_kerja","Jenis pekerjaan"]],
+  groups:[
+  ["OPK",["APD lengkap dan layak","Service Tag dipasang","Personal Tag dan Lock","JSA / IK / IKK","[Pengawas] Kesesuaian inspeksi dengan aktual","[Pengawas] SWA / bahaya telah ditindaklanjuti","Pemahaman CCC khususnya area kerja","Pemahaman Golden Rules khususnya area kerja"]],
+  ["OPP",["5R (Ringkas, Rapi, Resik, Rawat, Rajin)","Inspeksi / P2H peralatan","Kelayakan stand, wheelchock dan peralatan","Pengelolaan lingkungan"]]]},
+ kisimper:{nama:"Sidak Kepatuhan (KI/SIMPER & P2H)",jenis:["P2H","KI/SIMPER"],
+  fields:[["perusahaan",1],["unit","Nomor unit"]],extra:[],
+  groups:[
+  ["P2H",["Pelaksanaan P2H","Kebenaran pengisian P2H","TTD pengawas (khusus suppeq)","Tindakan perbaikan atas temuan"]],
+  ["KI/SIMPER",["Kepemilikan KI","Kepemilikan SIMPER",["Tidak membawa KI",1],["Tidak membawa SIMPER",1]]]]},
+ lain:{nama:"Sidak Lainnya",jenis:null,fields:[["perusahaan",1]],extra:[["jenis_kerja","Lokasi / keterangan"]],
+  groups:[["Hasil",["Sesuai standar / patuh"]]]}
+};
+const LAIN=["Kecepatan","Rambu-Rambu","WAH","Pekerjaan Pump","Penggunaan Radio","Pengukuran Cahaya","Sidak fatigue"];
+const JENIS=["Kecepatan","Rambu-Rambu","Isolasi & LOTO","WAH","Pekerjaan Pump","Penggunaan Radio","KI/SIMPER","P2H","Pengukuran Cahaya","Sidak fatigue","SPI"];
+const HARI=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+const JADWAL=[
+ ["Kecepatan","3 jalan (semua unit melintas)","Min 30 menit/lokasi","OHT, LV, Service Truck, Fuel Truck, Crane Truck, Bus, DT Coal","2x",[1,5]],
+ ["Rambu-Rambu","2 persimpangan (semua unit melintas)","Min 30 menit/lokasi","OHT, LV, Service Truck, Fuel Truck, Crane Truck, Bus, DT Coal","2x",[2,3]],
+ ["Isolasi & LOTO","100% perbaikan & perawatan unit; 20% OHT operasi","Tidak dibatasi","Mekanik CK & Subcont; Inspektor, Fuelman, Tyreman","2x",[2,3]],
+ ["WAH","Setiap ada kegiatan WAH","Tidak dibatasi","Crew Civil","Selama ada pekerjaan",[]],
+ ["Pekerjaan Pump","Min 1x per hari","Tidak dibatasi","Crew Pump (CK & DCS) & Fuelman","7x (saat pump operasi)",[0,1,2,3,4,5,6]],
+ ["Penggunaan Radio","3 lokasi pergantian channel","Min 30 menit/lokasi","Semua unit melintas","2x",[4,6]],
+ ["KI/SIMPER","100% karyawan masuk site","Tidak dibatasi","Karyawan CK & Subcon under CK","1x",[2]],
+ ["P2H – Area Refueling","20%","Tidak dibatasi","Operator OHT & Fuel Truck","1x",[0]],
+ ["P2H – Mine Road","2 lokasi siang / 3 lokasi malam","Tidak dibatasi","LV, Service Truck, Water Truck, Bus","1x",[0]],
+ ["P2H – Unit Masuk Tambang","1","Tidak dibatasi","Bus angkutan karyawan dan LV","1x",[2]],
+ ["Fatigue tes by Medik","15 sampel","Tidak dibatasi","Operator A2B, Mekanik, Survey, Welder, Driver, Crew Civil","",[]],
+ ["SPI by Pengawas","3x siang / 4x malam","Tidak dibatasi","Operator di loading point, jalan & disposal","",[]]
+];
+let S={tab:"input",form:"pengawas",ans:{},recs:[],fil:"all",wk:"all"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function load(){try{S.recs=JSON.parse(localStorage.getItem("sidak2026")||"[]")}catch(e){S.recs=[]}}
+function save(){try{localStorage.setItem("sidak2026",JSON.stringify(S.recs))}catch(e){toast("Penyimpanan peramban tidak tersedia")}}
+function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+function week(ds){const d=new Date(ds+"T00:00:00");const j=new Date(d.getFullYear(),0,1);return Math.floor((d-j)/864e5+j.getDay()+6)/7|0||1}
+function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function nav(){const t=[["input","Input sidak"],["riwayat","Riwayat"],["rekap","Rekap"],["jadwal","Jadwal"],["sinkron","Sinkron"]];
+ $("#nav").innerHTML=t.map(([k,l])=>`<button class="${S.tab===k?"on":""}" data-t="${k}">${l}</button>`).join("")}
+function render(){nav();({input:vInput,riwayat:vRiwayat,rekap:vRekap,jadwal:vJadwal,sinkron:vSinkron})[S.tab]()}
+function items(f){const o=[];f.groups.forEach(([g,l])=>l.forEach(x=>{const t=Array.isArray(x)?x[0]:x;o.push({g,t,inv:Array.isArray(x)&&x[1]})}));return o}
+function tri(k,inv){const v=S.ans[k];const ok=inv?"Tidak":"Patuh",ng=inv?"Ya":"Tidak";
+ return `<div class="tri" data-k="${k}"><button class="ok ${v==="ok"?"on":""}" data-v="ok">${ok}</button><button class="ng ${v==="ng"?"on":""}" data-v="ng">${ng}</button><button class="na ${v==="na"?"on":""}" data-v="na">N/A</button></div>`}
+function vInput(){const f=FORMS[S.form];let n=0,h="";
+ h+=`<div class="card"><div class="seg">${Object.keys(FORMS).map(k=>`<button data-f="${k}" class="${S.form===k?"on":""}">${FORMS[k].nama.replace("Sidak ","")}</button>`).join("")}</div><h2>${f.nama}</h2><div class="grid">
+ <label>Tanggal<input type="date" id="f_tgl" value="${today()}"></label>
+ <label>Nama<input id="f_nama" autocomplete="off"></label>
+ <label>SN<input id="f_sn" autocomplete="off"></label>
+ ${f.fields.some(x=>x[0]==="perusahaan"&&x[1])?`<label>Perusahaan<input id="f_perusahaan"></label>`:""}
+ <label>Shift<select id="f_shift"><option>I</option><option>II</option></select></label>
+ <label>Lokasi<input id="f_lokasi"></label>
+ ${f.fields.filter(x=>x[0]==="unit").map(x=>`<label>${x[1]}<input id="f_unit"></label>`).join("")}
+ ${f.extra.map(([k,l])=>`<label>${l}<input id="f_${k}"></label>`).join("")}
+ ${f.jenis?"":`<label>Jenis sidak<select id="f_jenis">${LAIN.map(j=>`<option>${j}</option>`).join("")}</select></label>`}
+ </div>`;
+ f.groups.forEach(([g,l])=>{h+=`<h3>${g}</h3>`;l.forEach(x=>{const t=Array.isArray(x)?x[0]:x,inv=Array.isArray(x)&&x[1];h+=`<div class="item"><span>${esc(t)}</span>${tri(f_key(g,t),inv)}</div>`;n++})});
+ h+=`<h3>Catatan</h3><textarea id="f_cat" placeholder="Temuan, tindak lanjut, atau keterangan lain"></textarea>
+ <div class="sum"><span id="live" class="mu"></span><button class="btn pri" id="simpan">Simpan sidak</button><button class="btn" id="reset">Kosongkan</button></div></div>`;
+ $("#main").innerHTML=h;live()}
+function f_key(g,t){return g+"|"+t}
+function live(){const el=$("#live");if(!el)return;const v=Object.values(S.ans);const ok=v.filter(x=>x==="ok").length,ng=v.filter(x=>x==="ng").length;el.innerHTML=`<span class="pill ok">${ok} patuh</span> <span class="pill ng">${ng} tidak patuh</span>`}
+function hasil(r){const o={};const f=FORMS[r.form];f.groups.forEach(([g,l])=>{const vs=l.map(x=>S2(r,g,Array.isArray(x)?x[0]:x)).filter(x=>x&&x!=="na");o[g]=vs.length?(vs.includes("ng")?"ng":"ok"):null});return o}
+function S2(r,g,t){return r.ans[g+"|"+t]}
+function simpan(){const f=FORMS[S.form];const g=id=>($("#f_"+id)?.value||"").trim();
+ if(!g("nama")||!g("sn")){toast("Isi nama dan SN dulu");return}
+ const miss=items(f).filter(i=>!S.ans[f_key(i.g,i.t)]).length;
+ if(miss&&!confirm(miss+" butir belum dijawab. Simpan tetap?")){return}
+ const r={id:Date.now(),form:S.form,tgl:g("tgl"),nama:g("nama"),sn:g("sn"),perusahaan:g("perusahaan"),shift:g("shift"),lokasi:g("lokasi"),unit:g("unit"),jenis_kerja:g("jenis_kerja"),kode_spi:g("kode_spi"),jenis:g("jenis"),cat:g("cat"),ans:{...S.ans}};
+ ext(r);S.recs.unshift(r);save();enqueue({action:"add",rec:r});S.ans={};toast("Sidak tersimpan");vInput()}
+function vRiwayat(){const rs=S.recs.filter(r=>S.fil==="all"||r.form===S.fil);
+ let h=`<div class="card"><h2>Riwayat sidak (${rs.length})</h2><div class="seg"><button data-fl="all" class="${S.fil==="all"?"on":""}">Semua</button>${Object.keys(FORMS).map(k=>`<button data-fl="${k}" class="${S.fil===k?"on":""}">${FORMS[k].nama.replace("Sidak ","").split(" (")[0]}</button>`).join("")}</div>`;
+ if(!rs.length)h+=`<p class="mu">Belum ada data. Isi form di tab Input sidak, lalu hasilnya muncul di sini.</p>`;
+ rs.forEach(r=>{const hs=hasil(r);const bad=Object.values(hs).includes("ng");
+  const ngl=items(FORMS[r.form]).filter(i=>S2(r,i.g,i.t)==="ng"&&!i.inv||S2(r,i.g,i.t)==="ng"&&i.inv).map(i=>i.t);
+  h+=`<div class="rec"><div><b>${esc(r.nama)}</b> <span class="mu">SN ${esc(r.sn)} · ${r.tgl} · Shift ${esc(r.shift)}${r.lokasi?" · "+esc(r.lokasi):""}</span> <span class="pill ${bad?"ng":"ok"}">${bad?"Ada temuan":"Patuh"}</span></div>
+  <div class="mu">${FORMS[r.form].nama}${r.jenis?" – "+esc(r.jenis):""}${r.unit?" · Unit "+esc(r.unit):""}${r.perusahaan?" · "+esc(r.perusahaan):""}</div>
+  ${ngl.length?`<div style="color:var(--ng);font-size:13.5px">Tidak patuh: ${ngl.map(esc).join("; ")}</div>`:""}
+  ${r.cat?`<div class="mu">Catatan: ${esc(r.cat)}</div>`:""}
+  <button class="btn dng" data-del="${r.id}" style="margin-top:6px;padding:4px 10px">Hapus</button></div>`});
+ h+=`</div><div class="card"><h2>Salin data</h2><p class="mu">Salin seluruh riwayat sebagai CSV, lalu tempel ke Excel.</p><button class="btn" id="csv">Salin CSV</button><textarea id="csvout" class="hide" readonly></textarea></div>`;
+ $("#main").innerHTML=h}
+// ===== Sinkronisasi Google Sheets (Apps Script) =====
+const API_URL="https://script.google.com/macros/s/AKfycbwww61RFAnUCQmKoDqY8eWebXZpxfzGtnn7YaYgvSPt8v6M4IItTkW72F4e5QjSxic/exec";  // tempel alamat Web App Apps Script di sini (berakhiran /exec)
+let Q=[],FL=false,LAST="";
+function tok(){try{return localStorage.getItem("sidak_token")||""}catch(e){return ""}}
+function qLoad(){try{Q=JSON.parse(localStorage.getItem("sidak_q")||"[]")}catch(e){Q=[]}}
+function qSave(){try{localStorage.setItem("sidak_q",JSON.stringify(Q))}catch(e){}}
+function ext(r){r.minggu=week(r.tgl);r.butir=items(FORMS[r.form]).filter(i=>S2(r,i.g,i.t)==="ng").map(i=>i.t).join("; ");r.hasil=r.butir?"Tidak patuh":"Patuh";return r}
+function enqueue(o){Q.push(o);qSave();flush()}
+function setStat(m){const el=$("#st");if(!el)return;const n=Q.length;el.className="pill "+(m==="ok"&&!n?"ok":m==="err"?"ng":"");el.textContent=m==="lokal"?"Mode lokal":m==="off"?"Offline"+(n?" · "+n+" menunggu":""):m==="err"?"Gagal sinkron"+(n?" · "+n+" menunggu":""):n?n+" menunggu":"Tersinkron"}
+async function call(b){const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({token:tok(),...b})});const j=await r.json();if(!j.ok)throw new Error(j.error||"gagal");return j}
+async function pull(){const r=await fetch(API_URL+"?action=list&token="+encodeURIComponent(tok()));const j=await r.json();if(!j.ok)throw new Error(j.error||"gagal");const pa=new Set(Q.filter(o=>o.action==="add").map(o=>o.rec.id)),pd=new Set(Q.filter(o=>o.action==="delete").map(o=>o.id));S.recs=[...S.recs.filter(x=>pa.has(x.id)),...j.recs.filter(x=>!pa.has(x.id)&&!pd.has(x.id))].sort((a,b)=>b.id-a.id);save();LAST=new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})}
+async function flush(){if(!API_URL||!tok()){setStat("lokal");return}if(!navigator.onLine){setStat("off");return}if(FL)return;FL=true;try{while(Q.length){await call(Q[0]);Q.shift();qSave()}await pull();S.err="";setStat("ok");if(["riwayat","rekap","sinkron"].includes(S.tab))render()}catch(e){S.err=String(e.message||e);setStat("err")}finally{FL=false}}
+function vSinkron(){$("#main").innerHTML=`<div class="card"><h2>Sinkronisasi data</h2>${API_URL?"":`<p style="color:var(--ng)">Alamat server (API_URL) belum diisi di index.html, jadi aplikasi berjalan dalam mode lokal.</p>`}
+<label>Kode tim<input id="tk" type="password" autocomplete="off" value="${esc(tok())}"></label>
+<div class="sum"><button class="btn pri" id="tksv">Simpan &amp; sinkronkan</button><button class="btn" id="up">Kirim semua data di HP ini</button></div>
+<p class="mu">Antrean: ${Q.length} menunggu kirim${LAST?" · terakhir tersinkron pukul "+LAST:""}</p>${S.err?`<p style="color:var(--ng)">Galat terakhir: ${esc(S.err)}</p>`:""}
+<p class="mu">Data baru dikirim otomatis saat ada sinyal. Tab Riwayat dan Rekap dimuat ulang setiap menit.</p></div>`}
+function csv(){const rows=[["Tanggal","Minggu","Form","Jenis","Nama","SN","Perusahaan","Shift","Lokasi","Unit","Hasil","Butir tidak patuh","Catatan"]];
+ S.recs.forEach(r=>{const bad=items(FORMS[r.form]).filter(i=>S2(r,i.g,i.t)==="ng").map(i=>i.t).join("; ");rows.push([r.tgl,"W-"+week(r.tgl),FORMS[r.form].nama,r.jenis,r.nama,r.sn,r.perusahaan,r.shift,r.lokasi,r.unit,bad?"Tidak patuh":"Patuh",bad,r.cat])});
+ return rows.map(a=>a.map(c=>'"'+String(c??"").replace(/"/g,'""')+'"').join(",")).join("\n")}
+function samples(){const out=[];S.recs.forEach(r=>{const hs=hasil(r);const w=week(r.tgl);
+  if(r.form==="pengawas"){const x=[hs.OPK,hs.OPP,hs["Pekerjaan kritis"]].filter(Boolean);if(x.length)out.push({j:"SPI",w,ng:x.includes("ng")})}
+  else if(r.form==="lototo"){const x=[hs.OPK,hs.OPP].filter(Boolean);if(x.length)out.push({j:"Isolasi & LOTO",w,ng:x.includes("ng")})}
+  else if(r.form==="kisimper"){if(hs.P2H)out.push({j:"P2H",w,ng:hs.P2H==="ng"});if(hs["KI/SIMPER"])out.push({j:"KI/SIMPER",w,ng:hs["KI/SIMPER"]==="ng"})}
+  else if(hs.Hasil)out.push({j:r.jenis,w,ng:hs.Hasil==="ng"})});return out}
+function vRekap(){const sm=samples();const ws=[...new Set(sm.map(s=>s.w))].sort((a,b)=>a-b);
+ const sel=S.wk==="all"?sm:sm.filter(s=>s.w==S.wk);
+ let h=`<div class="card"><h2>Rekap kepatuhan</h2><label style="max-width:200px">Periode<select id="wksel"><option value="all">Semua minggu</option>${ws.map(w=>`<option value="${w}" ${S.wk==w?"selected":""}>W-${w}</option>`).join("")}</select></label>
+ <div class="tw" style="margin-top:12px"><table><thead><tr><th>No</th><th>Jenis sidak</th><th class="n">Sampel</th><th class="n">Patuh</th><th class="n">Tidak patuh</th><th>% tidak patuh</th></tr></thead><tbody>`;
+ let T=0,N=0;JENIS.forEach((j,i)=>{const a=sel.filter(s=>s.j===j),n=a.filter(s=>s.ng).length,p=a.length?n/a.length*100:0;T+=a.length;N+=n;
+  h+=`<tr><td>${i+1}</td><td>${j}</td><td class="n">${a.length}</td><td class="n">${a.length-n}</td><td class="n">${n}</td><td><div style="display:flex;gap:8px;align-items:center"><div class="bar" style="flex:1"><i style="width:${p}%"></i></div><span style="width:44px;text-align:right">${a.length?p.toFixed(0)+"%":"–"}</span></div></td></tr>`});
+ h+=`<tr><th colspan="2">Total</th><th class="n">${T}</th><th class="n">${T-N}</th><th class="n">${N}</th><th>${T?(N/T*100).toFixed(1)+"%":"–"}</th></tr></tbody></table></div>
+ <p class="mu">Satu form tersimpan dihitung satu sampel. Sampel tidak patuh jika ada satu butir saja yang tidak patuh.</p></div>`;
+ h+=`<div class="card"><h2>Tren mingguan (% tidak patuh)</h2>`;
+ if(!ws.length)h+=`<p class="mu">Belum ada data untuk digrafikkan.</p>`;
+ ws.forEach(w=>{const a=sm.filter(s=>s.w===w),n=a.filter(s=>s.ng).length,p=n/a.length*100;h+=`<div class="wk"><span>W-${w}</span><div class="bar"><i style="width:${p}%"></i></div><span class="mu">${p.toFixed(0)}% (${n}/${a.length})</span></div>`});
+ $("#main").innerHTML=h+"</div>"}
+function vJadwal(){const d=new Date().getDay();
+ let h=`<div class="card"><h2>Jadwal sidak</h2><p class="mu">Hari ini ${HARI[d]}. Baris yang disorot dijadwalkan hari ini.</p><div class="tw"><table><thead><tr><th>Jenis sidak</th><th>Target</th><th>Durasi</th><th>Sasaran</th><th>Frekuensi / hari</th></tr></thead><tbody>`;
+ JADWAL.forEach(r=>{h+=`<tr class="${r[5].includes(d)?"today":""}"><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}${r[5].length&&r[5].length<7?" · "+r[5].map(x=>HARI[x]).join(" & "):""}</td></tr>`});
+ $("#main").innerHTML=h+"</tbody></table></div></div>"}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.t){S.tab=b.dataset.t;render();return}
+ if(b.dataset.f){S.form=b.dataset.f;S.ans={};vInput();return}
+ if(b.dataset.fl){S.fil=b.dataset.fl;vRiwayat();return}
+ if(b.dataset.del){if(confirm("Hapus sidak ini?")){S.recs=S.recs.filter(r=>r.id!=b.dataset.del);save();enqueue({action:"delete",id:Number(b.dataset.del)});vRiwayat()}return}
+ if(b.dataset.v){const k=b.parentNode.dataset.k;S.ans[k]=S.ans[k]===b.dataset.v?undefined:b.dataset.v;if(!S.ans[k])delete S.ans[k];b.parentNode.outerHTML=tri(k,FORMS[S.form].groups.some(([g,l])=>l.some(x=>Array.isArray(x)&&x[1]&&f_key(g,x[0])===k)));live();return}
+ if(b.id==="tksv"){try{localStorage.setItem("sidak_token",$("#tk").value.trim())}catch(x){}S.err="";flush();return}
+ if(b.id==="up"){S.recs.forEach(r=>Q.push({action:"add",rec:ext(r)}));qSave();flush();toast("Data lokal masuk antrean kirim");return}
+ if(b.id==="simpan")simpan();
+ if(b.id==="reset"){S.ans={};vInput()}
+ if(b.id==="csv"){const t=csv();const o=$("#csvout");o.value=t;o.classList.remove("hide");o.select();try{navigator.clipboard.writeText(t).then(()=>toast("CSV disalin"),()=>toast("Pilih teks lalu salin manual"))}catch(x){toast("Pilih teks lalu salin manual")}}});
+document.addEventListener("change",e=>{if(e.target.id==="wksel"){S.wk=e.target.value;vRekap()}});
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+load();qLoad();render();flush();setInterval(()=>{if(S.tab!=="input")flush()},60000);addEventListener("online",flush);
+</script>
+</body>
+</html>

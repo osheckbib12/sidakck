@@ -1,0 +1,2 @@
+{"name":"SIDAK 2026 – Aplikasi Inspeksi","short_name":"SIDAK 2026","lang":"id","start_url":"./index.html","scope":"./","display":"standalone","orientation":"portrait","background_color":"#1f2a30","theme_color":"#1f2a30",
+"icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icons/icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
