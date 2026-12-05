@@ -1,6 +1,6 @@
 // SIDAK 2026 - penerima data untuk Google Sheets
 // 1) GANTI kode di bawah dengan kode rahasia tim Anda (sama dengan yang diketik di aplikasi)
-const TOKEN = "GANTI-DENGAN-KODE-RAHASIA";
+const TOKEN = "ck123";
 const SHEET = "Data";
 const ZONA  = "Asia/Jakarta";
 const HEAD  = ["id","tanggal","minggu","form","jenis","nama","sn","perusahaan","shift","lokasi","unit","jenis_kerja","kode_spi","catatan","hasil","butir_tidak_patuh","ans","dibuat"];
